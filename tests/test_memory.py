@@ -1,23 +1,25 @@
 """
 Project JARVIS
 
-Atlas Memory Test
+Atlas SDK Memory Test
 """
 
-from atlas.memory import memory
+from atlas import Atlas
 
 
 def main():
 
+    atlas = Atlas()
+
     print()
 
-    print("Atlas Memory Test")
+    print("Atlas SDK Memory Test")
 
     print("-" * 40)
 
     print()
 
-    memory.remember(
+    atlas.memory.remember(
 
         category="Preferences",
 
@@ -27,7 +29,7 @@ def main():
 
     )
 
-    result = memory.recall(
+    memory = atlas.memory.recall(
 
         "Preferred Shell"
 
@@ -35,15 +37,15 @@ def main():
 
     print("Recall")
 
-    print(result.key)
+    print(memory.key)
 
-    print(result.value)
+    print(memory.value)
 
     print()
 
     print("Search")
 
-    results = memory.search("Power")
+    results = atlas.memory.search("Power")
 
     for item in results:
 
@@ -58,6 +60,8 @@ def main():
             item.value,
 
         )
+
+    atlas.close()
 
 
 if __name__ == "__main__":

@@ -5,8 +5,9 @@ Atlas Memory Engine
 """
 
 from .client import Atlas
+from .version import VERSION
 
-__version__ = "1.0.0"
+__version__ = VERSION
 
 __all__ = [
     "Atlas",
