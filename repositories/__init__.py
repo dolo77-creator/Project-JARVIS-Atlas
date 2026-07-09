@@ -1,5 +1,0 @@
-"""
-Project JARVIS
-
-Atlas Repositories
-"""

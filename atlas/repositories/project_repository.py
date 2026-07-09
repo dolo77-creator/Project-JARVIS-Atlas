@@ -5,13 +5,22 @@ Project Repository
 """
 
 from atlas.db.models import Project
-from atlas.db.session import SessionLocal
+
+from .base_repository import BaseRepository
 
 
-class ProjectRepository:
+class ProjectRepository(BaseRepository):
     """
-    Repository for Project records.
+    Repository for Project entities.
     """
+
+    def __init__(self, session):
+
+        super().__init__(session)
+
+    # --------------------------------------------------
+    # Create
+    # --------------------------------------------------
 
     def create(
         self,
@@ -19,26 +28,64 @@ class ProjectRepository:
         description: str = "",
     ) -> Project:
 
-        with SessionLocal() as session:
+        project = Project(
 
-            project = Project(
+            name=name,
 
-                name=name,
+            description=description,
 
-                description=description,
+        )
 
-            )
+        return self.add(project)
 
-            session.add(project)
+    # --------------------------------------------------
+    # Read
+    # --------------------------------------------------
 
-            session.commit()
+    def get(
+        self,
+        project_id: int,
+    ) -> Project | None:
 
-            session.refresh(project)
+        return (
 
-            return project
+            self.session.query(Project)
 
-    def list(self):
+            .filter(Project.id == project_id)
 
-        with SessionLocal() as session:
+            .first()
 
-            return session.query(Project).all()
+        )
+
+    # --------------------------------------------------
+
+    def list(self) -> list[Project]:
+
+        return (
+
+            self.session.query(Project)
+
+            .order_by(Project.id)
+
+            .all()
+
+        )
+
+    # --------------------------------------------------
+    # Delete
+    # --------------------------------------------------
+
+    def delete_by_id(
+        self,
+        project_id: int,
+    ) -> bool:
+
+        project = self.get(project_id)
+
+        if project is None:
+
+            return False
+
+        self.delete(project)
+
+        return True
