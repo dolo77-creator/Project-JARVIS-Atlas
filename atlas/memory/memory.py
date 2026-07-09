@@ -16,11 +16,23 @@ class Memory:
     All memory operations pass through here.
     """
 
-    def __init__(self):
+    def __init__(
+        self,
+        knowledge_repository,
+        decision_repository,
+    ):
 
-        self.knowledge = KnowledgeMemory()
+        #
+        # Memory Services
+        #
 
-        self.decisions = DecisionMemory()
+        self.knowledge = KnowledgeMemory(
+            knowledge_repository
+        )
+
+        self.decisions = DecisionMemory(
+            decision_repository
+        )
 
         self.conversations = ConversationMemory()
 
