@@ -11,6 +11,7 @@ from atlas.db.session import SessionLocal
 from atlas.repositories.project_repository import ProjectRepository
 from atlas.repositories.knowledge_repository import KnowledgeRepository
 from atlas.repositories.decision_repository import DecisionRepository
+from atlas.repositories.conversation_repository import ConversationRepository
 
 from atlas.memory.memory import Memory
 
@@ -47,6 +48,10 @@ class AtlasService:
             self.session
         )
 
+        self.conversations = ConversationRepository(
+            self.session
+        )
+
         #
         # Memory API
         #
@@ -54,6 +59,7 @@ class AtlasService:
         self.memory = Memory(
             knowledge_repository=self.knowledge,
             decision_repository=self.decisions,
+            conversation_repository=self.conversations,
         )
 
     # --------------------------------------------------

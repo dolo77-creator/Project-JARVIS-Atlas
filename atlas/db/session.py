@@ -12,6 +12,17 @@ from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
+from .base import Base
+
+#
+# Import every ORM model so SQLAlchemy registers them.
+#
+
+from .models import Project
+from .models import Knowledge
+from .models import Decision
+from .models import Conversation
+
 
 #
 # Always load the .env from the Atlas project root.
@@ -71,7 +82,7 @@ print(f"Host      : {HOST}")
 print(f"Port      : {PORT}")
 print(f"Database  : {DATABASE}")
 print(f"User      : {USER}")
-print(f"Password  : {'✓ Loaded' if PASSWORD else '✗ Missing'}")
+print(f"Password  : {'Loaded' if PASSWORD else 'Missing'}")
 
 print()
 
@@ -92,6 +103,13 @@ engine = create_engine(
     future=True,
 
 )
+
+
+#
+# Automatically create any missing tables.
+#
+
+Base.metadata.create_all(bind=engine)
 
 
 SessionLocal = sessionmaker(

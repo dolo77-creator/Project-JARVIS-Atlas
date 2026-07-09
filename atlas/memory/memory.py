@@ -20,6 +20,7 @@ class Memory:
         self,
         knowledge_repository,
         decision_repository,
+        conversation_repository,
     ):
 
         #
@@ -34,8 +35,12 @@ class Memory:
             decision_repository
         )
 
-        self.conversations = ConversationMemory()
+        self.conversations = ConversationMemory(
+            conversation_repository
+        )
 
+    # --------------------------------------------------
+    # Knowledge
     # --------------------------------------------------
 
     def remember(self, **kwargs):
